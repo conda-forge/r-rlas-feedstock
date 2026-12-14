@@ -1,20 +1,20 @@
-{% set version = "1.8.6" %}
+{% set version = "1.10.1" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-rlas
-  version: '{{ version|replace("-", "_") }}'
+  version: {{ version|replace("-", "_") }}
 
 source:
   url:
     - {{ cran_mirror }}/src/contrib/rlas_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/rlas/rlas_{{ version }}.tar.gz
-  sha256: 5dfac7e0943580987036c737383ed2ad4cb915557d4b3e9bc26156946307eff5
+  sha256: 73caae72b7d1d8a38d7a963855c69d48a94c866f3edbed86804619ffd2d7370b
 
 build:
   script: R CMD INSTALL --build .
   skip: true  # [r_base == "3.6" and win]
-  number: 1
+  number: 0
   rpaths:
     - lib/R/lib/
     - lib/
